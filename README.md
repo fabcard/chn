@@ -4,21 +4,21 @@ Installer for a lean Hyprland desktop with the Noctalia Shell and the Noctalia G
 
 The look, the keybinds, the animations and the window rules follow the CachyOS Hyprland + Noctalia setup. This project adds an installer for a minimal system, GNOME apps, a wallpaper pack, wallpaper sync to the login screen without a password, and the Bibata cursor.
 
-> **Status:** early release. Built for CachyOS. Other Arch-based systems may work, but the installer warns you first.
+> Built for CachyOS. Other Arch-based systems may work, but the installer warns you first.
 
 ## Install
 
 Run this from a TTY, as your normal user (not root):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fabcard/cachyos-hyprland-noctalia/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/fabcard/chn/main/install.sh | bash
 ```
 
 Piping a script into a shell runs code you have not read. To read it first:
 
 ```sh
-curl -fsSL https://github.com/fabcard/cachyos-hyprland-noctalia/archive/refs/heads/main.tar.gz | tar -xz
-cd cachyos-hyprland-noctalia-main
+curl -fsSL https://github.com/fabcard/chn/archive/refs/heads/main.tar.gz | tar -xz
+cd chn-main
 less install.sh scripts/*.sh
 bash install.sh
 ```
@@ -100,7 +100,7 @@ Dark mode is on, with `adw-gtk3-dark` and the MoreWaita icons (on top of Adwaita
 
 ### Theme templates
 
-Noctalia colors these apps, and the installer turns the templates on: GTK 3 and GTK 4 (GNOME apps), Qt (through `qt6ct`), KColorScheme (apps built with KDE frameworks, such as EasyEffects), kitty and btop. Community templates for Brave Origin, fastfetch and GNOME Text Editor are on too. Noctalia fetches them from `api.noctalia.dev`, so they need internet on the first theme change. Other templates (other terminals, editors, compositors) are off. Turn them on in Noctalia Settings > Templates if you install those apps.
+Noctalia colors these apps, and the installer turns the templates on: GTK 3 and GTK 4 (GNOME apps), Qt (through `qt6ct`), KColorScheme (apps built with KDE frameworks, such as EasyEffects), kitty, btop and Hyprland. Community templates for Brave Origin, fastfetch and GNOME Text Editor are on too. Noctalia fetches them from `api.noctalia.dev`, so they need internet on the first theme change. Other templates (other terminals, editors, compositors) are off. Turn them on in Noctalia Settings > Templates if you install those apps.
 
 Qt apps need two things to open dark. `qt6ct` gives the palette to plain Qt apps. The KColorScheme template and `~/.config/kdeglobals` give the colors to apps built with KDE frameworks, which ignore `qt6ct`.
 
@@ -164,7 +164,7 @@ The number of workspaces per monitor is `NUM_WPM` in `~/.config/hypr/conf/variab
 1. Reboot.
 2. At the login screen, the Hyprland (uwsm-managed) session is already selected.
 3. Pick a wallpaper in the Noctalia settings.
-4. If the Qt theme looks off, open `qt6ct` once, select the `noctalia` color scheme and apply. In the Noctalia settings under Templates, check that GTK 3, GTK 4, Qt, KColorScheme, kitty and btop are on.
+4. If the Qt theme looks off, open `qt6ct` once, select the `noctalia` color scheme and apply. In the Noctalia settings under Templates, check that GTK 3, GTK 4, Qt, KColorScheme, kitty, btop and Hyprland are on.
 
 ## Backups and rerunning
 
@@ -175,7 +175,7 @@ To restore a file, copy it back from the backup folder. To undo everything at on
 ## Uninstall
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fabcard/cachyos-hyprland-noctalia/main/install.sh | bash -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/fabcard/chn/main/install.sh | bash -s -- --uninstall
 ```
 
 The uninstaller asks before each step:
@@ -207,7 +207,7 @@ Set this before `bash`:
 - `CHN_DEFAULTS=1`: never ask questions, use the default answer for each one. With `--uninstall`, this also skips the first confirmation, so use it with care.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/fabcard/cachyos-hyprland-noctalia/main/install.sh | CHN_DEFAULTS=1 bash
+curl -fsSL https://raw.githubusercontent.com/fabcard/chn/main/install.sh | CHN_DEFAULTS=1 bash
 ```
 
 ## Troubleshooting
