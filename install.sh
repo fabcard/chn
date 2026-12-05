@@ -3,10 +3,10 @@
 # CachyOS Hyprland + Noctalia installer
 #
 # Usage (from a TTY):
-#   curl -fsSL https://raw.githubusercontent.com/fabcard/cachyos-hyprland-noctalia/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/fabcard/chn/main/install.sh | bash
 #
 # Undo the installation (asks before each step):
-#   curl -fsSL https://raw.githubusercontent.com/fabcard/cachyos-hyprland-noctalia/main/install.sh | bash -s -- --uninstall
+#   curl -fsSL https://raw.githubusercontent.com/fabcard/chn/main/install.sh | bash -s -- --uninstall
 #
 # Built and tested on CachyOS (no desktop). Other Arch-based systems may work.
 #
@@ -18,7 +18,7 @@
 set -euo pipefail
 
 REPO_OWNER="fabcard"
-REPO_NAME="cachyos-hyprland-noctalia"
+REPO_NAME="chn"
 REPO_REF="main"
 TARBALL_URL="https://github.com/${REPO_OWNER}/${REPO_NAME}/archive/${REPO_REF}.tar.gz"
 
