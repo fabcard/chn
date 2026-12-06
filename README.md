@@ -55,7 +55,7 @@ bash install.sh
 - Fonts: `inter-font`, `ttf-jetbrains-mono-nerd`, `noto-fonts`, `noto-fonts-cjk`, `noto-fonts-emoji`
 - Optional: `bluez`, `bluez-utils`, `gvfs-smb`
 
-Everything comes from the repositories, except the cursor theme (see below). No AUR helper is installed. If a package is missing from the repositories, the installer only tries the AUR when `shelly`, `paru` or `yay` is already on the system, and it asks first.
+Everything comes from the repositories, except the cursor theme (see below). No AUR helper is installed. If a package is missing from the repositories, the installer only tries the AUR when `paru` or `yay` is already on the system, and it asks first.
 
 ### Chaotic-AUR
 
