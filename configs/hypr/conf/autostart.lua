@@ -5,6 +5,9 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("noctalia")
   hl.exec_cmd("hyprctl setcursor @CURSOR_THEME@ 24")
 
+  -- Let apps that run as root (for example Ventoy) open a window under XWayland.
+  hl.exec_cmd("xhost +SI:localuser:root")
+
   -- First login only: create the user folders and add them to the Nautilus
   -- sidebar. GNOME and KDE do this on their own, Hyprland does not.
   -- Once the bookmarks file exists this does nothing.
