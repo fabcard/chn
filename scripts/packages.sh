@@ -64,6 +64,7 @@ OPTIONAL_PKGS=(
   noto-fonts-emoji
   xdg-user-dirs-gtk
   hyprpicker
+  xorg-xhost
   fastfetch
   btop
 )
