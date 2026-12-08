@@ -1,4 +1,4 @@
-# cachyos-hyprland-noctalia
+# cachyos + hyprland + noctalia
 
 Installer for a lean Hyprland desktop with the Noctalia Shell and the Noctalia Greeter, made for a fresh CachyOS install without a desktop.
 
