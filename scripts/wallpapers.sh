@@ -37,13 +37,15 @@ download_wallpapers() {
 
   size_kb=""
   [[ -n "$api" ]] && size_kb="$(wallpaper_repo_size_kb "$api" || true)"
+  avail_kb="$(df -Pk "$dir" | awk 'NR==2 {print $4}')"
   if [[ "$size_kb" =~ ^[0-9]+$ ]]; then
-    info "Download size is about $(( size_kb / 1024 )) MB."
-    avail_kb="$(df -Pk "$dir" | awk 'NR==2 {print $4}')"
+    info "Repository size is about $(( size_kb / 1024 )) MB (the download is smaller)."
     if [[ "$avail_kb" =~ ^[0-9]+$ ]] && (( avail_kb < size_kb * 12 / 10 )); then
       warn "Not enough free space in $dir ($(( avail_kb / 1024 )) MB free). Skipping $name."
       return 0
     fi
+  elif [[ "$avail_kb" =~ ^[0-9]+$ ]]; then
+    info "Download size unknown. Free space in $dir: $(( avail_kb / 1024 )) MB."
   fi
 
   before="$(find "$dir" -type f | wc -l)"

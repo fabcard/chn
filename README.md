@@ -33,15 +33,15 @@ bash install.sh
 ## What it does
 
 1. Checks the system: not root, CachyOS or Arch-based, internet, sudo, and no other desktop or display manager (it asks before continuing if it finds one).
-2. Asks seven questions, then runs without interruptions:
+2. Asks seven questions and shows a summary. Nothing is changed until you confirm. After that, `pacman` still asks for its own confirmations and `sudo` may ask for your password:
    - Add the Chaotic-AUR repository? (default: yes)
    - Install Bluetooth packages and enable the service? (default: no)
    - Install network share (SMB) support for Nautilus? (default: no)
    - Sync wallpaper and colors to the login screen without a password prompt? (default: yes)
    - Download the DT wallpaper pack to `~/Pictures/Wallpapers/DT`? (default: yes)
    - Download the Minimalistic wallpaper pack to `~/Pictures/Wallpapers/Minimalistic`? (default: no)
-   - Which Hyprland layout should be the default? Dwindle, Master, Scrolling or Monocle (default: Scrolling)
-3. Runs a full system update (`pacman -Syu`), installs the packages and downloads the cursor theme.
+   - Which Hyprland layout should be the default? A menu with Dwindle, Master, Scrolling and Monocle, each with a short description (default: Scrolling)
+3. Runs a full system update (`pacman -Syu`), installs the packages and downloads the cursor and icon themes.
 4. Writes the greetd configuration and enables the services.
 5. Installs the configuration files, backing up anything it replaces.
 
@@ -56,11 +56,11 @@ bash install.sh
 - Fonts: `inter-font`, `ttf-jetbrains-mono-nerd`, `noto-fonts`, `noto-fonts-cjk`, `noto-fonts-emoji`
 - Optional: `bluez`, `bluez-utils`, `gvfs-smb`
 
-Everything comes from the repositories, except the cursor theme (see below). No AUR helper is installed. If a package is missing from the repositories, the installer only tries the AUR when `paru` or `yay` is already on the system, and it asks first.
+Everything comes from the repositories, except the cursor theme and the MoreWaita icon theme (see below). No AUR helper is installed. If a package is missing from the repositories, the installer only tries the AUR when `paru` or `yay` is already on the system, and it asks first.
 
 ### Chaotic-AUR
 
-If you say yes, the installer imports the Chaotic-AUR signing key, installs `chaotic-keyring` and `chaotic-mirrorlist`, and appends `[chaotic-aur]` to the end of `/etc/pacman.conf`. The full system update that follows downloads its database. It is a third-party repository of prebuilt AUR packages, so it adds trust in its maintainers. Because it sits last, CachyOS and Arch repositories win when a package exists in both. Packages missing from the official repositories can then come from it. If the setup fails, the installer warns and continues without it. The uninstaller does not remove it; to undo it, delete the `[chaotic-aur]` section from `/etc/pacman.conf` and run `sudo pacman -Rns chaotic-keyring chaotic-mirrorlist`.
+If you say yes, the installer imports the Chaotic-AUR signing key, installs `chaotic-keyring` and `chaotic-mirrorlist`, and appends `[chaotic-aur]` to the end of `/etc/pacman.conf`. The full system update that follows downloads its database. It is a third-party repository of prebuilt AUR packages, so it adds trust in its maintainers. Because it sits last, CachyOS and Arch repositories win when a package exists in both. Packages missing from the official repositories can then come from it. If the setup fails, the installer warns and continues without it. It also warns when `[multilib]` is not enabled in `/etc/pacman.conf`, which Chaotic-AUR expects. The uninstaller does not remove it; to undo it, delete the `[chaotic-aur]` section from `/etc/pacman.conf` and run `sudo pacman -Rns chaotic-keyring chaotic-mirrorlist`.
 
 ### GPU
 
@@ -86,9 +86,9 @@ The folders are not owned by any package. If a package ever ships the same folde
 
 ### Configuration
 
-Files are copied to `~/.config`. The installer fills in the keyboard layout (read from the system, default `us`), the browser desktop file, the cursor theme and the names of the connected monitors (read from `/sys/class/drm`).
+Files are copied to `~/.config`. The installer fills in the keyboard layout (read from the system, default `us`), the browser desktop file, the cursor theme, the default Hyprland layout and the names of the connected monitors (read from `/sys/class/drm`).
 
-- `~/.config/hypr/hyprland.lua` loads one file per topic from `~/.config/hypr/conf/`: `colors`, `variables`, `monitors`, `input`, `look`, `animations`, `misc`, `workspaces`, `rules`, `keybinds` and `autostart`. App names and monitor names live in `variables.lua`.
+- `~/.config/hypr/hyprland.lua` loads one file per topic from `~/.config/hypr/conf/`: `colors`, `variables`, `monitors`, `input`, `look`, `animations`, `misc`, `workspaces`, `rules`, `keybinds` and `autostart`. App names and monitor names live in `variables.lua`. The default layout is `layout` in `look.lua`.
 - `~/.config/hypr/xdph.conf`: screen sharing remembers its permission.
 - `~/.config/noctalia/`: dark mode, wallpaper folder, the polkit agent, the theme templates (see below) and the cursor hook.
 - `~/.config/kdeglobals`: selects the Noctalia color scheme for KDE-framework apps. Created only if it does not exist, because Noctalia may edit it later.
@@ -143,25 +143,35 @@ Windows:
 - `SUPER + Q`: close
 - `SUPER + F`: fullscreen, `SUPER + D`: maximize
 - `SUPER + ALT + Space`: toggle floating
-- `SUPER + J`: toggle split (Dwindle layout only)
 - `SUPER + SHIFT + J`: switch to the next layout (Dwindle, Master, Scrolling, Monocle). It lasts until you log out; the default is set in `~/.config/hypr/conf/look.lua` (`layout`)
 - `SUPER + Escape`: click a window to kill it
-- `SUPER + arrows`: move focus, add `SHIFT` to move the window
+- `SUPER + arrows`: move focus (in Monocle: previous or next window), add `SHIFT` to move the window
 - `ALT + Tab`: cycle windows
 - `SUPER + mouse drag`: move (left button) or resize (right button)
 - `SUPER + minus` and `SUPER + equal` (the `+` key, no Shift), or `SUPER` with the keypad `-` and `+`: zoom the screen around the cursor, from 1x to 3x
 
+Layouts. The same keys act differently in each layout, and do nothing where there is no equivalent:
+
+| Keys | Dwindle | Master | Scrolling | Monocle |
+|---|---|---|---|---|
+| `SUPER + J` | toggle split | | | |
+| `SUPER + I` | swap the split | swap with the master | window to its own column | |
+| `SUPER + O` | | next orientation | join the previous column, or leave the column | |
+| `SUPER + SHIFT + O` | | | join the next column, or leave the column | |
+| `SUPER + ALT + left/right` | split ratio | master size | column width (preset sizes) | |
+| `SUPER + ALT + up/down` | | add / remove a master | | |
+
 Workspaces and monitors:
-- `SUPER + ALT + 1..0`: go to a workspace by number
-- `SUPER + CONTROL + 1..0`: go to a workspace of the current monitor (with 3 workspaces per monitor)
+- `SUPER + ALT + 1..NUM_WPM`: go to a workspace by number
+- `SUPER + CONTROL + 1..NUM_WPM`: go to a workspace of the current monitor
 - `SUPER + CONTROL + left/right`: previous or next workspace, `down`: next empty one
-- `SUPER + SHIFT + CONTROL + 1..0`: move the window to a workspace of the current monitor, use `ALT` instead of `CONTROL` to stay where you are
+- `SUPER + SHIFT + CONTROL + 1..NUM_WPM`: move the window to a workspace of the current monitor, use `ALT` instead of `CONTROL` to stay where you are
 - `SUPER + 1..3`: focus monitor 1 to 3, add `SHIFT` to move the window there
 - `SUPER + S`: scratchpad, `SUPER + SHIFT + S`: move the window to it
 
 Volume, media and brightness keys work through Noctalia.
 
-The number of workspaces per monitor is `NUM_WPM` in `~/.config/hypr/conf/variables.lua`.
+The number of workspaces per monitor is `NUM_WPM` in `~/.config/hypr/conf/variables.lua` (3 by default). The number keys cover workspaces 1 to `NUM_WPM`.
 
 ## After the install
 
@@ -185,7 +195,7 @@ curl -fsSL https://raw.githubusercontent.com/fabcard/chn/main/install.sh | bash 
 The uninstaller asks before each step:
 
 1. Disables the Noctalia Greeter: `greetd` and the passwordless login screen sync, and removes `greeter.toml`.
-2. Moves the config files written by the installer to `~/.config-removed-YYYYMMDD-HHMMSS/`. Nothing is deleted. Files you added yourself in the same folders stay where they are.
+2. Moves the config files written by the installer to `~/.config-removed-YYYYMMDD-HHMMSS/`. Nothing is deleted. Files you added yourself in the same folders stay where they are. `~/.config/kdeglobals` and `~/.config/xdg-terminals.list` are kept too, because the installer only creates them when they are missing, so they may be yours.
 3. Restores your old files from the oldest `~/.config-backup-*` folder, which holds the files from before the first install.
 4. Removes the Bibata cursor themes and the MoreWaita icon theme.
 
@@ -208,6 +218,7 @@ rm ~/.config/noctalia/greeter-sync.toml
 
 Set this before `bash`:
 
+- `NO_COLOR=1`: print without colors.
 - `CHN_DEFAULTS=1`: never ask questions, use the default answer for each one. With `--uninstall`, this also skips the first confirmation, so use it with care.
 
 ```sh

@@ -242,6 +242,7 @@ run_uninstall() {
   info "  3. restore your old files from the oldest ~/.config-backup-* folder"
   info "  4. remove the Bibata cursor themes and the MoreWaita icon theme"
   info "Packages, wallpapers and ~/.local/state/noctalia are not touched."
+  info "The files ~/.config/kdeglobals and ~/.config/xdg-terminals.list are kept: the installer only creates them when they are missing, so they may be yours."
 
   if [[ "${CHN_DEFAULTS:-0}" != "1" ]]; then
     if ! ask_yes_no "Continue?" n; then

@@ -12,6 +12,7 @@
 #
 # Environment variables:
 #   CHN_DEFAULTS=1     Never prompt, use the default answer for every question
+#   NO_COLOR=1         Print without colors
 
 # Variables set here are read by the modules that install.sh sources.
 # shellcheck disable=SC2034
@@ -30,6 +31,11 @@ INSTALL_WALLPAPERS_DT=0
 INSTALL_GREETER_SYNC=0
 INSTALL_CHAOTIC=0
 HYPR_LAYOUT="scrolling"
+
+# Question numbering for ask_options. OPTION_TOTAL is the number of questions.
+OPTION_TOTAL=7
+OPTION_N=0
+QUESTION=""
 
 SCRIPT_DIR=""
 MODE="install"
@@ -104,33 +110,72 @@ banner() {
   echo
 }
 
+# Sets QUESTION to the prompt with its number, e.g. "(2/7) Install ...".
+number_question() {
+  OPTION_N=$((OPTION_N + 1))
+  QUESTION="($OPTION_N/$OPTION_TOTAL) $1"
+}
+
 ask_options() {
   step "Options"
+  info "Press Enter to accept the default answer (the capital letter in [Y/n] or [y/N])."
   info "Chaotic-AUR is a third-party binary repository (prebuilt AUR packages). It is added after the official ones and trusts its signing key."
-  if ask_yes_no "Add the Chaotic-AUR repository?" y; then
+  number_question "Add the Chaotic-AUR repository?"
+  if ask_yes_no "$QUESTION" y; then
     INSTALL_CHAOTIC=1
   fi
-  if ask_yes_no "Install Bluetooth packages and enable the service?" n; then
+  number_question "Install Bluetooth packages and enable the service?"
+  if ask_yes_no "$QUESTION" n; then
     INSTALL_BLUETOOTH=1
   fi
-  if ask_yes_no "Install network share (SMB) support for Nautilus?" n; then
+  number_question "Install network share (SMB) support for Nautilus?"
+  if ask_yes_no "$QUESTION" n; then
     INSTALL_SMB=1
   fi
 
   info "Syncing the login screen runs a fixed helper as root. A polkit rule can allow it for your user without a password."
-  if ask_yes_no "Sync wallpaper and colors to the login screen without a password prompt?" y; then
+  number_question "Sync wallpaper and colors to the login screen without a password prompt?"
+  if ask_yes_no "$QUESTION" y; then
     INSTALL_GREETER_SYNC=1
   fi
 
-  if ask_yes_no "Download the DT (Derek Taylor) wallpaper pack to ~/Pictures/Wallpapers/DT?" y; then
+  number_question "Download the DT (Derek Taylor) wallpaper pack to ~/Pictures/Wallpapers/DT?"
+  if ask_yes_no "$QUESTION" y; then
     INSTALL_WALLPAPERS_DT=1
   fi
-  if ask_yes_no "Download the Minimalistic wallpaper pack to ~/Pictures/Wallpapers/Minimalistic?" n; then
+  number_question "Download the Minimalistic wallpaper pack to ~/Pictures/Wallpapers/Minimalistic?"
+  if ask_yes_no "$QUESTION" n; then
     INSTALL_WALLPAPERS_MINIMALISTIC=1
   fi
 
-  ask_choice HYPR_LAYOUT "Which Hyprland layout should be the default?" scrolling \
-    dwindle master scrolling monocle
+  number_question "Which Hyprland layout should be the default?"
+  ask_choice HYPR_LAYOUT "$QUESTION" scrolling \
+    "dwindle:Each new window splits the focused one in half" \
+    "master:One large window beside a stack of smaller ones" \
+    "scrolling:Columns on an endless strip that scrolls sideways" \
+    "monocle:One window at a time, always full size"
+}
+
+yes_no() {
+  if [[ "$1" == "1" ]]; then echo yes; else echo no; fi
+}
+
+# Shows the answers and asks before anything is changed on the system.
+confirm_options() {
+  step "Summary"
+  printf '  %-28s %s\n' \
+    "Chaotic-AUR repository" "$(yes_no "$INSTALL_CHAOTIC")" \
+    "Bluetooth" "$(yes_no "$INSTALL_BLUETOOTH")" \
+    "SMB support" "$(yes_no "$INSTALL_SMB")" \
+    "Login screen sync" "$(yes_no "$INSTALL_GREETER_SYNC")" \
+    "DT wallpapers" "$(yes_no "$INSTALL_WALLPAPERS_DT")" \
+    "Minimalistic wallpapers" "$(yes_no "$INSTALL_WALLPAPERS_MINIMALISTIC")" \
+    "Hyprland layout" "${HYPR_LAYOUT^}"
+  echo
+  if ! ask_yes_no "Start the installation?" y; then
+    info "Aborted. Nothing was changed."
+    exit 0
+  fi
 }
 
 finish() {
@@ -139,7 +184,12 @@ finish() {
   if [[ -n "${BACKUP_DIR:-}" ]]; then
     info "Previous config files were backed up to: $BACKUP_DIR"
   fi
-  info "Reboot to start the Noctalia Greeter, then pick the Hyprland (UWSM) session."
+  if (( ${#WARNINGS[@]} )); then
+    printf '\n%sWarnings during the installation:%s\n' "$C_YELLOW" "$C_RESET" >&2
+    printf '  - %s\n' "${WARNINGS[@]}" >&2
+    echo
+  fi
+  info "Reboot to start the Noctalia Greeter. The Hyprland (UWSM) session is already selected."
   if ask_yes_no "Reboot now?" y; then
     sudo systemctl reboot
   fi
@@ -179,6 +229,7 @@ main() {
   check_sudo
   check_existing_desktop
   ask_options
+  confirm_options
 
   load_module packages
   load_module services

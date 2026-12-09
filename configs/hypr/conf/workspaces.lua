@@ -29,4 +29,5 @@ GAMES_WORKSPACE = tostring(id + 2)
 hl.workspace_rule({ workspace = STEAM_WORKSPACE, monitor = PRIMARY_MONITOR, persistent = true })
 hl.workspace_rule({ workspace = GAMES_WORKSPACE, monitor = PRIMARY_MONITOR, persistent = true })
 
--- For other layouts such as scrolling, add layout = "scrolling" to a rule.
+-- The default layout is set in look.lua (general.layout). To use another layout on one
+-- workspace, add layout = "scrolling" (or dwindle, master, monocle) to its rule.

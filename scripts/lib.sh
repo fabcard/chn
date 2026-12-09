@@ -8,7 +8,7 @@
 # Output
 # ---------------------------------------------------------------------------
 
-if [[ -t 1 ]]; then
+if [[ -t 1 && -z "${NO_COLOR:-}" ]]; then
   C_RESET=$'\033[0m'
   C_BOLD=$'\033[1m'
   C_RED=$'\033[31m'
@@ -19,12 +19,16 @@ else
   C_RESET="" C_BOLD="" C_RED="" C_GREEN="" C_YELLOW="" C_BLUE=""
 fi
 
+# Warnings are kept so the installer can repeat them at the end.
+WARNINGS=()
+STEP_N=0
+
 info() { printf '%s[INFO]%s %s\n' "$C_BLUE" "$C_RESET" "$*"; }
 ok()   { printf '%s[ OK ]%s %s\n' "$C_GREEN" "$C_RESET" "$*"; }
-warn() { printf '%s[WARN]%s %s\n' "$C_YELLOW" "$C_RESET" "$*" >&2; }
+warn() { WARNINGS+=("$*"); printf '%s[WARN]%s %s\n' "$C_YELLOW" "$C_RESET" "$*" >&2; }
 err()  { printf '%s[FAIL]%s %s\n' "$C_RED" "$C_RESET" "$*" >&2; }
 die()  { err "$*"; exit 1; }
-step() { printf '\n%s==> %s%s\n' "$C_BOLD" "$*" "$C_RESET"; }
+step() { STEP_N=$((STEP_N + 1)); printf '\n%s==> [%d] %s%s\n' "$C_BOLD" "$STEP_N" "$*" "$C_RESET"; }
 
 # ---------------------------------------------------------------------------
 # Prompts
@@ -62,12 +66,12 @@ ask_yes_no() {
   done
 }
 
-# Usage: ask_choice VAR "Question?" default option...
-# Shows the options as a numbered menu and stores the chosen option in VAR.
+# Usage: ask_choice VAR "Question?" default "name[:description]"...
+# Shows the options as a numbered menu and stores the chosen name in VAR.
 # The answer can be the number or the name. Uses the default when there is
 # no terminal or when CHN_DEFAULTS=1.
 ask_choice() {
-  local var="$1" prompt="$2" default="$3" reply i
+  local var="$1" prompt="$2" default="$3" reply i name label desc
   shift 3
   local options=("$@")
 
@@ -78,7 +82,12 @@ ask_choice() {
 
   echo "$prompt"
   for i in "${!options[@]}"; do
-    echo "  $((i + 1))) ${options[i]^}"
+    name="${options[i]%%:*}"
+    desc=""
+    [[ "${options[i]}" == *:* ]] && desc="${options[i]#*:}"
+    label="${name^}"
+    [[ "$name" == "$default" ]] && label+=" (default)"
+    printf '  %d) %-20s %s\n' "$((i + 1))" "$label" "$desc"
   done
 
   while true; do
@@ -89,8 +98,9 @@ ask_choice() {
       return
     fi
     for i in "${!options[@]}"; do
-      if [[ "$reply" == "$((i + 1))" || "$reply" == "${options[i]}" ]]; then
-        printf -v "$var" '%s' "${options[i]}"
+      name="${options[i]%%:*}"
+      if [[ "$reply" == "$((i + 1))" || "$reply" == "$name" ]]; then
+        printf -v "$var" '%s' "$name"
         return
       fi
     done

@@ -19,12 +19,28 @@ hl.bind(mainMod .. " + Q",           hl.dsp.window.close())
 hl.bind(mainMod .. " + ALT + Space", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D",           hl.dsp.window.fullscreen({ mode = 1 }))
 hl.bind(mainMod .. " + F",           hl.dsp.window.fullscreen())
--- togglesplit only exists in the dwindle layout.
-hl.bind(mainMod .. " + J", function()
-    if hl.get_config("general.layout") == "dwindle" then
-        hl.dispatch(hl.dsp.layout("togglesplit"))
-    end
-end)
+-- Layout-specific shortcuts: the same key does something different in each layout
+-- and nothing in the layouts that have no equivalent.
+-- actions = { layout = "layout message" }, see the Hyprland wiki page of each layout.
+local function layoutBind(keys, actions)
+    hl.bind(keys, function()
+        local msg = actions[hl.get_config("general.layout")]
+        if msg then hl.dispatch(hl.dsp.layout(msg)) end
+    end)
+end
+
+layoutBind(mainMod .. " + J", { dwindle = "togglesplit" })
+-- Promote: swap the split / swap with the master / move the window to its own column.
+layoutBind(mainMod .. " + I", { dwindle = "swapsplit", master = "swapwithmaster master", scrolling = "promote" })
+-- Master: next orientation. Scrolling: join the previous / next column, or leave it.
+layoutBind(mainMod .. " + O",           { master = "orientationnext", scrolling = "consume_or_expel prev" })
+layoutBind(mainMod .. " + SHIFT + O",   { scrolling = "consume_or_expel next" })
+-- Size: split ratio / master size / column width.
+layoutBind(mainMod .. " + ALT + Left",  { dwindle = "splitratio -0.1", master = "mfact -0.05", scrolling = "colresize -conf" })
+layoutBind(mainMod .. " + ALT + Right", { dwindle = "splitratio +0.1", master = "mfact +0.05", scrolling = "colresize +conf" })
+-- Master: one more / one less master window.
+layoutBind(mainMod .. " + ALT + Up",    { master = "addmaster" })
+layoutBind(mainMod .. " + ALT + Down",  { master = "removemaster" })
 
 -- Next layout: dwindle -> master -> scrolling -> monocle -> dwindle.
 -- shortcut: lasts until you log out, the installer's choice (look.lua) is used again after that.
@@ -38,12 +54,28 @@ hl.bind(mainMod .. " + SHIFT + J", function()
     hl.config({ ["general.layout"] = layouts[nextIndex] })
 end)
 
--- Change focus
-hl.bind(mainMod .. " + Left",  hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + Right", hl.dsp.focus({ direction = "right" }))
-hl.bind(mainMod .. " + Up",    hl.dsp.focus({ direction = "up" }))
-hl.bind(mainMod .. " + Down",  hl.dsp.focus({ direction = "down" }))
-hl.bind("ALT + Tab",           hl.dsp.window.cycle_next())
+-- Change focus. Monocle has no directions, so there the arrows and ALT + Tab
+-- cycle through the windows instead (window.cycle_next does not work in monocle).
+local function bindFocus(keys, direction, monocleMsg)
+    hl.bind(keys, function()
+        if hl.get_config("general.layout") == "monocle" then
+            hl.dispatch(hl.dsp.layout(monocleMsg))
+        else
+            hl.dispatch(hl.dsp.focus({ direction = direction }))
+        end
+    end)
+end
+bindFocus(mainMod .. " + Left",  "left",  "cycleprev")
+bindFocus(mainMod .. " + Right", "right", "cyclenext")
+bindFocus(mainMod .. " + Up",    "up",    "cycleprev")
+bindFocus(mainMod .. " + Down",  "down",  "cyclenext")
+hl.bind("ALT + Tab", function()
+    if hl.get_config("general.layout") == "monocle" then
+        hl.dispatch(hl.dsp.layout("cyclenext"))
+    else
+        hl.dispatch(hl.dsp.window.cycle_next())
+    end
+end)
 hl.bind(mainMod .. " + Tab",   hl.dsp.exec_cmd(noctCall .. "window-switcher"))
 
 -- Move active window around workspaces & monitors

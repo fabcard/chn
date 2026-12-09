@@ -337,6 +337,9 @@ setup_chaotic_aur() {
     printf '\n[chaotic-aur]\nInclude = /etc/pacman.d/chaotic-mirrorlist\n' | sudo tee -a "$PACMAN_CONF" >/dev/null
   fi
   ok "Chaotic-AUR enabled."
+  if ! grep -q '^\[multilib\]' "$PACMAN_CONF"; then
+    warn "The [multilib] repository is not enabled in $PACMAN_CONF. Chaotic-AUR expects it to be enabled."
+  fi
 }
 
 install_packages() {
