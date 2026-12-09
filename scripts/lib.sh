@@ -62,6 +62,42 @@ ask_yes_no() {
   done
 }
 
+# Usage: ask_choice VAR "Question?" default option...
+# Shows the options as a numbered menu and stores the chosen option in VAR.
+# The answer can be the number or the name. Uses the default when there is
+# no terminal or when CHN_DEFAULTS=1.
+ask_choice() {
+  local var="$1" prompt="$2" default="$3" reply i
+  shift 3
+  local options=("$@")
+
+  if [[ "${CHN_DEFAULTS:-0}" == "1" ]] || ! have_tty; then
+    printf -v "$var" '%s' "$default"
+    return
+  fi
+
+  echo "$prompt"
+  for i in "${!options[@]}"; do
+    echo "  $((i + 1))) ${options[i]^}"
+  done
+
+  while true; do
+    read -r -p "Choose [1-${#options[@]}] (default: ${default^}): " reply </dev/tty || reply=""
+    reply="${reply,,}"
+    if [[ -z "$reply" ]]; then
+      printf -v "$var" '%s' "$default"
+      return
+    fi
+    for i in "${!options[@]}"; do
+      if [[ "$reply" == "$((i + 1))" || "$reply" == "${options[i]}" ]]; then
+        printf -v "$var" '%s' "${options[i]}"
+        return
+      fi
+    done
+    echo "Please choose a number from 1 to ${#options[@]}."
+  done
+}
+
 # ---------------------------------------------------------------------------
 # Backups
 # ---------------------------------------------------------------------------

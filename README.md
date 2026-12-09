@@ -33,13 +33,14 @@ bash install.sh
 ## What it does
 
 1. Checks the system: not root, CachyOS or Arch-based, internet, sudo, and no other desktop or display manager (it asks before continuing if it finds one).
-2. Asks six questions, then runs without interruptions:
+2. Asks seven questions, then runs without interruptions:
+   - Add the Chaotic-AUR repository? (default: yes)
    - Install Bluetooth packages and enable the service? (default: no)
    - Install network share (SMB) support for Nautilus? (default: no)
+   - Sync wallpaper and colors to the login screen without a password prompt? (default: yes)
    - Download the DT wallpaper pack to `~/Pictures/Wallpapers/DT`? (default: yes)
    - Download the Minimalistic wallpaper pack to `~/Pictures/Wallpapers/Minimalistic`? (default: no)
-   - Sync wallpaper and colors to the login screen without a password prompt? (default: yes)
-   - Add the Chaotic-AUR repository? (default: yes)
+   - Which Hyprland layout should be the default? Dwindle, Master, Scrolling or Monocle (default: Scrolling)
 3. Runs a full system update (`pacman -Syu`), installs the packages and downloads the cursor theme.
 4. Writes the greetd configuration and enables the services.
 5. Installs the configuration files, backing up anything it replaces.
@@ -108,7 +109,9 @@ Choices you make later in the Noctalia settings window are saved by Noctalia in 
 
 ## Gaming
 
-Steam opens on the first workspace after the numbered ones (4 with the default 3 per monitor) and games on the next one (5). Both are persistent, so the bar always shows them (5 workspaces with the default 3 per monitor and one monitor). Browsers open on workspace 1. Nautilus and terminals open floating and centered, at the same size. The rules match Steam games (`steam_app.*`), `gamescope`, and windows that report themselves as games. They also start those games fullscreen. Adaptive sync (`vrr`) and direct scanout are on for fullscreen games only.
+Steam opens on the first workspace after the numbered ones (4 with the default 3 per monitor) and games on the next one (5). Both are persistent, so the bar always shows them (5 workspaces with the default 3 per monitor and one monitor). The rules match Steam games (`steam_app.*`), `gamescope`, and windows that report themselves as games, and send them to the games workspace. Most of them start fullscreen; the launch splash of a Steam game opens floating and centered. Adaptive sync (`vrr`) and direct scanout are on for fullscreen games only.
+
+Other window rules: Nautilus opens floating, at half the screen width, near the cursor. Calculators, the Noctalia settings window, file dialogs and utility windows (pavucontrol, qt6ct, nwg-look and similar) open floating. Picture-in-Picture windows float and stay pinned.
 
 ## Keybinds
 
@@ -140,7 +143,8 @@ Windows:
 - `SUPER + Q`: close
 - `SUPER + F`: fullscreen, `SUPER + D`: maximize
 - `SUPER + ALT + Space`: toggle floating
-- `SUPER + J`: toggle split
+- `SUPER + J`: toggle split (Dwindle layout only)
+- `SUPER + SHIFT + J`: switch to the next layout (Dwindle, Master, Scrolling, Monocle). It lasts until you log out; the default is set in `~/.config/hypr/conf/look.lua` (`layout`)
 - `SUPER + Escape`: click a window to kill it
 - `SUPER + arrows`: move focus, add `SHIFT` to move the window
 - `ALT + Tab`: cycle windows

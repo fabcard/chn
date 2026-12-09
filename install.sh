@@ -29,6 +29,7 @@ INSTALL_WALLPAPERS_MINIMALISTIC=0
 INSTALL_WALLPAPERS_DT=0
 INSTALL_GREETER_SYNC=0
 INSTALL_CHAOTIC=0
+HYPR_LAYOUT="scrolling"
 
 SCRIPT_DIR=""
 MODE="install"
@@ -105,17 +106,15 @@ banner() {
 
 ask_options() {
   step "Options"
+  info "Chaotic-AUR is a third-party binary repository (prebuilt AUR packages). It is added after the official ones and trusts its signing key."
+  if ask_yes_no "Add the Chaotic-AUR repository?" y; then
+    INSTALL_CHAOTIC=1
+  fi
   if ask_yes_no "Install Bluetooth packages and enable the service?" n; then
     INSTALL_BLUETOOTH=1
   fi
   if ask_yes_no "Install network share (SMB) support for Nautilus?" n; then
     INSTALL_SMB=1
-  fi
-  if ask_yes_no "Download the DT (Derek Taylor) wallpaper pack to ~/Pictures/Wallpapers/DT?" y; then
-    INSTALL_WALLPAPERS_DT=1
-  fi
-  if ask_yes_no "Download the Minimalistic wallpaper pack to ~/Pictures/Wallpapers/Minimalistic?" n; then
-    INSTALL_WALLPAPERS_MINIMALISTIC=1
   fi
 
   info "Syncing the login screen runs a fixed helper as root. A polkit rule can allow it for your user without a password."
@@ -123,10 +122,15 @@ ask_options() {
     INSTALL_GREETER_SYNC=1
   fi
 
-  info "Chaotic-AUR is a third-party binary repository (prebuilt AUR packages). It is added after the official ones and trusts its signing key."
-  if ask_yes_no "Add the Chaotic-AUR repository?" y; then
-    INSTALL_CHAOTIC=1
+  if ask_yes_no "Download the DT (Derek Taylor) wallpaper pack to ~/Pictures/Wallpapers/DT?" y; then
+    INSTALL_WALLPAPERS_DT=1
   fi
+  if ask_yes_no "Download the Minimalistic wallpaper pack to ~/Pictures/Wallpapers/Minimalistic?" n; then
+    INSTALL_WALLPAPERS_MINIMALISTIC=1
+  fi
+
+  ask_choice HYPR_LAYOUT "Which Hyprland layout should be the default?" scrolling \
+    dwindle master scrolling monocle
 }
 
 finish() {

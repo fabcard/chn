@@ -19,7 +19,24 @@ hl.bind(mainMod .. " + Q",           hl.dsp.window.close())
 hl.bind(mainMod .. " + ALT + Space", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + D",           hl.dsp.window.fullscreen({ mode = 1 }))
 hl.bind(mainMod .. " + F",           hl.dsp.window.fullscreen())
-hl.bind(mainMod .. " + J",           hl.dsp.layout("togglesplit"))
+-- togglesplit only exists in the dwindle layout.
+hl.bind(mainMod .. " + J", function()
+    if hl.get_config("general.layout") == "dwindle" then
+        hl.dispatch(hl.dsp.layout("togglesplit"))
+    end
+end)
+
+-- Next layout: dwindle -> master -> scrolling -> monocle -> dwindle.
+-- shortcut: lasts until you log out, the installer's choice (look.lua) is used again after that.
+local layouts = { "dwindle", "master", "scrolling", "monocle" }
+hl.bind(mainMod .. " + SHIFT + J", function()
+    local current = hl.get_config("general.layout")
+    local nextIndex = 1
+    for i, name in ipairs(layouts) do
+        if name == current then nextIndex = i % #layouts + 1 end
+    end
+    hl.config({ ["general.layout"] = layouts[nextIndex] })
+end)
 
 -- Change focus
 hl.bind(mainMod .. " + Left",  hl.dsp.focus({ direction = "left" }))

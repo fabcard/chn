@@ -7,6 +7,7 @@ hl.config({
         border_size = 2,
         extend_border_grab_area = 10,
         resize_on_border = true,
+        layout = "@HYPR_LAYOUT@",
         col = {
             active_border = {
                 colors = { CACHYLGREEN, CACHYDGREEN },

@@ -6,7 +6,7 @@
 # alone, so running the installer twice is safe.
 #
 # Placeholders: @KB_LAYOUT@ @KB_VARIANT@ @BROWSER_DESKTOP@ @HOME@ @CURSOR_THEME@ @ICON_THEME@
-# @CURSOR_PATH@ @MONITOR1@ @MONITOR2@ @MONITOR3@
+# @CURSOR_PATH@ @MONITOR1@ @MONITOR2@ @MONITOR3@ @HYPR_LAYOUT@
 #
 # Lines starting with @NVIDIA@ are kept (prefix removed) on NVIDIA-only systems
 # and dropped on everything else.
@@ -181,6 +181,7 @@ render_stdout() {
     -e "s|@MONITOR1@|$(sed_escape "$MONITOR1")|g" \
     -e "s|@MONITOR2@|$(sed_escape "$MONITOR2")|g" \
     -e "s|@MONITOR3@|$(sed_escape "$MONITOR3")|g" \
+    -e "s|@HYPR_LAYOUT@|$(sed_escape "$HYPR_LAYOUT")|g" \
     "$src" | sed -E '/^variant = ""$/d'
 }
 
