@@ -54,6 +54,7 @@ bash install.sh
 - Apps: `nautilus`, `loupe`, `papers`, `gnome-text-editor`, `gnome-calculator`, `pavucontrol`, `decibels`, `showtime`, `brave-origin-bin`
 - Disks and files: `gvfs`, `gvfs-mtp`, `udisks2`, `exfatprogs`, `ntfs-3g`, `xdg-user-dirs-gtk`
 - Fonts: `inter-font`, `ttf-jetbrains-mono-nerd`, `noto-fonts`, `noto-fonts-cjk`, `noto-fonts-emoji`
+- Screenshot editor: `swash` (optional, from the CachyOS repository; its settings are in `~/.config/swash/settings.ini`)
 - Optional: `bluez`, `bluez-utils`, `gvfs-smb`
 
 Everything comes from the repositories, except the cursor theme and the MoreWaita icon theme (see below). No AUR helper is installed. If a package is missing from the repositories, the installer only tries the AUR when `paru` or `yay` is already on the system, and it asks first.
@@ -93,6 +94,7 @@ Files are copied to `~/.config`. The installer fills in the keyboard layout (rea
 - `~/.config/noctalia/`: dark mode, wallpaper folder, the polkit agent, the theme templates (see below) and the cursor hook.
 - `~/.config/kdeglobals`: selects the Noctalia color scheme for KDE-framework apps. Created only if it does not exist, because Noctalia may edit it later.
 - `~/.config/uwsm/env` and `env-hyprland`: cursor, Qt and Electron variables.
+- `~/.config/swash/settings.ini`: Swash preferences, tool sizes and colors.
 - `~/.config/kitty/kitty.conf`, `~/.config/gtk-3.0/`, `~/.config/gtk-4.0/`, `~/.config/qt6ct/qt6ct.conf`, `~/.icons/default/index.theme`, `~/.config/xdg-terminals.list` (kitty is the terminal for "Run as a Program" in Nautilus; written only if the file does not exist)
 - `~/.config/mimeapps.list`: Brave, Nautilus, Loupe, Showtime, Decibels, Papers and GNOME Text Editor. Entries for apps that are not installed are left out.
 - `/etc/greetd/config.toml` and `/var/lib/noctalia-greeter/greeter.toml` for the login screen.
@@ -109,9 +111,9 @@ Choices you make later in the Noctalia settings window are saved by Noctalia in 
 
 ## Gaming
 
-Steam opens on the first workspace after the numbered ones (4 with the default 3 per monitor) and games on the next one (5). Both are persistent, so the bar always shows them (5 workspaces with the default 3 per monitor and one monitor). The rules match Steam games (`steam_app.*`), `gamescope`, and windows that report themselves as games, and send them to the games workspace. Most of them start fullscreen; the launch splash of a Steam game opens floating and centered. Adaptive sync (`vrr`) and direct scanout are on for fullscreen games only.
+Steam opens on any workspace. Games open on the first workspace after the numbered ones (4 with the default 3 per monitor). It is not persistent, so the bar shows it only while it is in use. The rules match Steam games (`steam_app.*`), `gamescope`, and windows that report themselves as games, and send them to the games workspace. Most of them start fullscreen; the launch splash of a Steam game opens floating and centered. Adaptive sync (`vrr`) and direct scanout are on for fullscreen games only.
 
-Other window rules: Nautilus opens floating, at half the screen width, near the cursor. Calculators, the Noctalia settings window, file dialogs and utility windows (pavucontrol, qt6ct, nwg-look and similar) open floating. Picture-in-Picture windows float and stay pinned.
+Other window rules: Nautilus opens floating, at half the screen width, near the cursor. Calculators, Swash (at least 35% of the screen), the Noctalia settings window, file dialogs and utility windows (pavucontrol, qt6ct, nwg-look and similar) open floating. Picture-in-Picture windows float and stay pinned.
 
 ## Keybinds
 

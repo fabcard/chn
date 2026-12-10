@@ -14,7 +14,7 @@
 REMOVED_DIR=""
 
 # Config folders of the repo, copied to $CONFIG_HOME/<name> by the installer.
-UNINSTALL_TREES=(hypr noctalia kitty uwsm gtk-3.0 gtk-4.0 qt6ct btop)
+UNINSTALL_TREES=(hypr noctalia kitty uwsm gtk-3.0 gtk-4.0 qt6ct btop swash)
 # Files the installer generates, relative to $CONFIG_HOME.
 UNINSTALL_GENERATED=(noctalia/templates.toml noctalia/greeter-sync.toml)
 UNINSTALL_ICON_THEMES=(Bibata-Modern-Ice Bibata-Modern-Classic MoreWaita)

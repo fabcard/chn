@@ -37,6 +37,7 @@ REQUIRED_PKGS=(
 # A missing package from this list only prints a warning.
 OPTIONAL_PKGS=(
   nwg-look
+  swash
   adw-gtk-theme
   adwaita-icon-theme
   adwaita-icon-theme-legacy

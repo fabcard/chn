@@ -462,6 +462,7 @@ install_configs() {
   install_tree gtk-3.0
   install_tree gtk-4.0
   install_tree qt6ct
+  install_tree swash
   install_dir "$CONFIGS_DIR/icons/default" "$HOME/.icons/default"
   seed_file "$CONFIGS_DIR/kdeglobals" "$CONFIG_HOME/kdeglobals"
   seed_file "$CONFIGS_DIR/xdg-terminals.list" "$CONFIG_HOME/xdg-terminals.list"
