@@ -20,6 +20,8 @@ local gamingWorkspace = GAMES_WORKSPACE -- set in workspaces.lua
 hl.window_rule({ match = { content = "game" }, workspace = gamingWorkspace })
 hl.window_rule({ match = { xdg_tag = "^(.*game.*)$" }, workspace = gamingWorkspace, fullscreen_state = 2, content = "game", sync_fullscreen = true })
 hl.window_rule({ match = { class = gamingApps }, workspace = gamingWorkspace })
+-- Steam client windows always open on workspace 3 (games keep the games workspace).
+hl.window_rule({ match = { class = "^(steam)$" }, workspace = "3" })
 -- Main and login windows open floating at the top-left corner. Center them (not the friends list or toasts).
 hl.window_rule({ match = { class = "^(steam)$", title = "negative:^(Friends List|notificationtoasts.*)$" }, center = true })
 hl.window_rule({ match = { class = "^(steam)$", title = "^(Friends List)$" }, float = true })
