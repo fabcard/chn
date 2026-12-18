@@ -109,7 +109,7 @@ Choices you make later in the Noctalia settings window are saved by Noctalia in 
 
 ## Gaming
 
-Steam opens on any workspace. Games open on the first workspace after the numbered ones (4 with the default 3 per monitor). It is not persistent, so the bar shows it only while it is in use. The rules match Steam games (`steam_app.*`), `gamescope`, and windows that report themselves as games, and send them to the games workspace. Most of them start fullscreen; the launch splash of a Steam game opens floating and centered. Adaptive sync (`vrr`) and direct scanout are on for fullscreen games only.
+The Steam client and all its windows (login, friends list, settings) always open on workspace 3 (`class = "steam"` in `rules.lua`). Games open on the first workspace after the numbered ones (4 with the default 3 per monitor). It is not persistent, so the bar shows it only while it is in use. If you use fewer than 3 workspaces per monitor (`NUM_WPM`), change the number in that rule. The game rules match Steam games (`steam_app.*`), `gamescope`, and windows that report themselves as games, and send them to the games workspace. Most of them start fullscreen; the launch splash of a Steam game opens floating and centered. Adaptive sync (`vrr`) and direct scanout are on for fullscreen games only.
 
 Other window rules: Nautilus opens floating, at half the screen width, centered. Calculators, the Noctalia settings window, file dialogs and utility windows (pavucontrol, qt6ct, nwg-look and similar) open floating. Picture-in-Picture windows float and stay pinned.
 
